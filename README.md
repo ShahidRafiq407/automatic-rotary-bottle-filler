@@ -21,6 +21,17 @@ flowchart TD
 - The rotary carrier is moved by a stepper motor. An IR sensor detects a bottle at the filling position.
 - An I2C LCD reports system status. The project includes CAD for the pulley drive.
 
+## Components
+
+| Component | Use | Verified model or detail |
+| --- | --- | --- |
+| STM32F103C8 Blue Pill | Runs the indexing and fill sequence | PlatformIO bluepill_f103c8 target |
+| L298N driver | Accepts the four stepper control signals | Firmware uses an eight-state half-step sequence |
+| Stepper motor and carrier | Index the bottles under the nozzle | Rotary carrier with separate motor and carousel pulley designs |
+| IR bottle sensor | Checks for a bottle at the fill station | Digital input |
+| Pump and relay interface | Provide timed water delivery | Discrete relay command from the controller |
+| I2C character LCD | Displays sequence status | LCD1602 |
+
 ## Pin assignments
 
 | Board | Signal | Pin | Notes |
@@ -49,5 +60,30 @@ flowchart TD
 
 ## Source files
 
+- [source/design/Bari_Pulley_60T_Carousel.step](source/design/Bari_Pulley_60T_Carousel.step)
+- [source/design/Choti_Pulley_20T_Motor.step](source/design/Choti_Pulley_20T_Motor.step)
+- [source/firmware/platformio.ini](source/firmware/platformio.ini)
+- [source/firmware/src/main.cpp](source/firmware/src/main.cpp)
 - [source/platformio.ini](source/platformio.ini)
 - [source/src/main.cpp](source/src/main.cpp)
+
+## Release notes
+
+- The original controller firmware is paired with its PlatformIO board configuration and the two pulley STEP designs.
+
+## Project images
+
+![Prototype with the rotary bottle carrier, nozzle and STM32 control board.](assets/images/assembled-bottle-filler.webp)
+*Prototype with the rotary bottle carrier, nozzle and STM32 control board.*
+
+![CAD render of the 20-tooth motor pulley.](assets/images/motor-pulley-render.webp)
+*CAD render of the 20-tooth motor pulley.*
+
+![CAD render of the 60-tooth carousel pulley.](assets/images/carousel-pulley-render.webp)
+*CAD render of the 60-tooth carousel pulley.*
+
+![Project CAD render of the 20-tooth pulley.](assets/pulley-20t.webp)
+*Project CAD render of the 20-tooth pulley.*
+
+![Project CAD render of the 60-tooth pulley.](assets/pulley-60t.webp)
+*Project CAD render of the 60-tooth pulley.*
