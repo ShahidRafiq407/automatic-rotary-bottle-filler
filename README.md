@@ -2,6 +2,8 @@
 
 STM32 prototype that indexes bottles under a nozzle, checks bottle presence and runs a timed fill before moving to the next position.
 
+![Rotary bottle-filler prototype with pump, display, and controller](assets/project.webp)
+
 **Stage** · Hardware prototype
 
 ## System overview
@@ -18,3 +20,34 @@ flowchart TD
 
 - The rotary carrier is moved by a stepper motor. An IR sensor detects a bottle at the filling position.
 - An I2C LCD reports system status. The project includes CAD for the pulley drive.
+
+## Pin assignments
+
+| Board | Signal | Pin | Notes |
+| --- | --- | --- | --- |
+| STM32F103C8 Blue Pill | Stepper driver IN1 | PA6 | Motor-driver logic input from the Blue Pill. |
+| STM32F103C8 Blue Pill | Stepper driver IN2 | PA5 | Motor-driver logic input from the Blue Pill. |
+| STM32F103C8 Blue Pill | Stepper driver IN3 | PA4 | Motor-driver logic input from the Blue Pill. |
+| STM32F103C8 Blue Pill | Stepper driver IN4 | PA3 | Motor-driver logic input from the Blue Pill. |
+| STM32F103C8 Blue Pill | Bottle-presence input | PB13 | IR sensor input. |
+| STM32F103C8 Blue Pill | Pump relay command | PB12 | GPIOB plus GPIO_PIN_12 in the HAL calls. |
+| STM32F103C8 Blue Pill | I2C LCD SDA | PB7 | Explicit Wire pin selection. |
+| STM32F103C8 Blue Pill | I2C LCD SCL | PB6 | Explicit Wire pin selection. |
+| STM32F103C8 Blue Pill | Green / yellow / red indicators | PA2 / PA1 / PA7 | External status outputs in order. |
+| STM32F103C8 Blue Pill | Buzzer | PA8 | Status output. |
+| STM32F103C8 Blue Pill | Onboard LED | PC13 | Controller-board status output. |
+
+## Setup and verification
+
+1. Build the firmware with the PlatformIO bluepill_f103c8 environment.
+2. Start with a dry bench test. Use the bottle-presence input and LCD to monitor indexing and fill states.
+3. Check that the stepper index advances after the fill state and inspect the rotary carrier alignment separately.
+
+## Configuration notes
+
+- Pin source: Firmware_STM32/src/main.cpp, SHA-256 prefix 372698e2ef74.
+
+## Source files
+
+- [source/platformio.ini](source/platformio.ini)
+- [source/src/main.cpp](source/src/main.cpp)
