@@ -2,6 +2,8 @@
 
 STM32 prototype that indexes bottles under a nozzle, checks bottle presence and runs a timed fill before moving to the next position.
 
+**Full build guide:** wiring, parts list, firmware notes and bench photos are in the [complete Automatic Rotary Bottle Filler guide on SMB Robotics](https://smbrobotic.com/robotics-build-guides/automatic-rotary-bottle-filler/).
+
 ![Rotary bottle-filler prototype with pump, display, and controller](assets/project.webp)
 
 **Stage** · Hardware prototype
@@ -87,3 +89,7 @@ flowchart TD
 
 ![Project CAD render of the 60-tooth pulley.](assets/pulley-60t.webp)
 *Project CAD render of the 60-tooth pulley.*
+
+## Built by SMB Robotics
+
+This project was built and tested by [SMB Robotics](https://smbrobotic.com/), an engineering team in Pakistan. Browse more open builds in our [ESP32 project ideas we have actually built](https://smbrobotic.com/esp32-project-ideas/). Need a custom version? See our [custom robotics services](https://smbrobotic.com/custom-robotics-services/) and [custom PCB design services](https://smbrobotic.com/custom-pcb-design-services/).
