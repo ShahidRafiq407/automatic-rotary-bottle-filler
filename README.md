@@ -2,7 +2,7 @@
 
 STM32 prototype that indexes bottles under a nozzle, checks bottle presence and runs a timed fill before moving to the next position.
 
-**Full build guide:** wiring, parts list, firmware notes and bench photos are in the [complete Automatic Rotary Bottle Filler guide on SMB Robotics](https://smbrobotic.com/robotics-build-guides/automatic-rotary-bottle-filler/).
+**Full build guide:** wiring, parts list, firmware notes and bench photos are in the [complete Automatic Rotary Bottle Filler guide on SMB Robotics](https://smbrobotic.com/robotics-build-guides/bottle-filling-machine/).
 
 ![Rotary bottle-filler prototype with pump, display, and controller](assets/project.webp)
 
